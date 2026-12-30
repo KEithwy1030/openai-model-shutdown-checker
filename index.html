@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAI Model Shutdown Checker — GPT-4o & GPT-4.1 end Jan 14, 2027</title><meta name="description" content="Check when your OpenAI model shuts down, what replaces it, and what the switch does to your monthly bill. GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini end January 14, 2027.">
+<link rel="canonical" href="https://openai-model-shutdown-checker.vercel.app/">
+<meta property="og:title" content="OpenAI Model Shutdown Checker — GPT-4o & GPT-4.1 end Jan 14, 2027"><meta property="og:description" content="Check when your OpenAI model shuts down, what replaces it, and what the switch does to your monthly bill. GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini end January 14, 2027.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://openai-model-shutdown-checker.vercel.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=__GA_ID__"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','__GA_ID__');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenAI Model Shutdown Checker","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body><div class="wrap">
+<header class="top"><span><span class="dot"></span><b>MODEL DEPARTURES</b> · OpenAI API</span><span>checked 2026-12-30</span></header>
+
+<h1>Your model has a departure date.</h1>
+<p class="lede">OpenAI shuts down <b>gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini on January 14, 2027</b> — plain names and dated snapshots alike, fine-tunes included. Speech models go January 6, realtime and audio January 20, Whisper February 26. Type the model ID from your API request and see your deadline, the official replacement, and the cost change.</p>
+<nav class="nav"><a href="gpt-4o-shutdown.html">gpt-4o</a><a href="gpt-4o-mini-shutdown.html">gpt-4o-mini</a><a href="gpt-4-1-shutdown.html">gpt-4.1</a><a href="gpt-4-1-mini-shutdown.html">gpt-4.1-mini</a><a href="openai-tts-shutdown.html">tts-1</a><a href="openai-realtime-audio-shutdown.html">gpt-4o-realtime</a><a href="whisper-shutdown.html">whisper-1</a><a href="index.html">checker</a></nav>
+<div class="checker">
+<label for="model">MODEL ID FROM YOUR REQUEST</label>
+<input type="text" id="model" value="gpt-4o" autocomplete="off" spellcheck="false" placeholder="e.g. gpt-4o-mini-2024-07-18">
+<div style="margin-top:10px"><button class="ghost" data-pick="gpt-4o" type="button">gpt-4o</button> <button class="ghost" data-pick="gpt-4o-mini" type="button">gpt-4o-mini</button> <button class="ghost" data-pick="gpt-4.1" type="button">gpt-4.1</button> <button class="ghost" data-pick="gpt-4.1-mini" type="button">gpt-4.1-mini</button> </div>
+<div class="grid">
+<div><label>INPUT TOKENS / MONTH — <span id="tinV">10M</span></label><input type="range" id="tin" min="0" max="500" value="10"></div>
+<div><label>OUTPUT TOKENS / MONTH — <span id="toutV">2M</span></label><input type="range" id="tout" min="0" max="200" value="2"></div>
+</div>
+<div class="result" id="result"></div>
+<p><button id="share" type="button">Copy shareable result link</button></p>
+</div>
+<h2>Departure board</h2>
+<div class="board"><table><tr><th>COUNTDOWN</th><th>MODEL</th><th>OPENAI REPLACEMENT</th></tr><tr><td class="days" data-date="2027-01-14">…</td><td><a class="mid" href="gpt-4o-shutdown.html">GPT-4o</a><br><span style="color:var(--mut);font-size:12px">2027-01-14</span></td><td class="repl">gpt-6-luna</td></tr><tr><td class="days" data-date="2027-01-14">…</td><td><a class="mid" href="gpt-4o-mini-shutdown.html">GPT-4o mini</a><br><span style="color:var(--mut);font-size:12px">2027-01-14</span></td><td class="repl">gpt-6-luna</td></tr><tr><td class="days" data-date="2027-01-14">…</td><td><a class="mid" href="gpt-4-1-shutdown.html">GPT-4.1</a><br><span style="color:var(--mut);font-size:12px">2027-01-14</span></td><td class="repl">gpt-6-luna</td></tr><tr><td class="days" data-date="2027-01-14">…</td><td><a class="mid" href="gpt-4-1-mini-shutdown.html">GPT-4.1 mini</a><br><span style="color:var(--mut);font-size:12px">2027-01-14</span></td><td class="repl">gpt-6-luna</td></tr><tr><td class="days" data-date="2027-01-06">…</td><td><a class="mid" href="openai-tts-shutdown.html">tts-1 / tts-1-hd / gpt-4o-mini-tts</a><br><span style="color:var(--mut);font-size:12px">2027-01-06</span></td><td class="repl">gpt-realtime-2.1-mini</td></tr><tr><td class="days" data-date="2027-01-20">…</td><td><a class="mid" href="openai-realtime-audio-shutdown.html">Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio…)</a><br><span style="color:var(--mut);font-size:12px">2027-01-20</span></td><td class="repl">gpt-realtime-2.1 / gpt-audio-1.5</td></tr><tr><td class="days" data-date="2027-02-26">…</td><td><a class="mid" href="whisper-shutdown.html">whisper-1 / gpt-4o-transcribe</a><br><span style="color:var(--mut);font-size:12px">2027-02-26</span></td><td class="repl">gpt-live-transcribe or gpt-transcribe</td></tr></table></div>
+<h2>What actually breaks</h2>
+<p>After the shutdown date the model no longer accepts requests through the standard API. Nothing on OpenAI's deprecations page says traffic is moved to a newer model for you — if your app still asks for <code>gpt-4o</code> on January 15, it gets errors, not an upgrade. The notice for the GPT-4 family is dated October 14, 2026: about three months, shorter than OpenAI's usual six-month minimum for generally available models.</p>
+<p>The replacement OpenAI names for all four text models is <code>gpt-6-luna</code>, its cheapest current tier at $0.10 input / $0.50 output per 1M tokens. Against gpt-4o's $2.50 / $10.00 that is a 95%+ list-price cut; against gpt-4o-mini's $0.15 / $0.60 it is roughly a third cheaper. The catch is behavioral, not financial: run your real prompts against Luna and compare quality and retries before you flip production.</p>
+<h2>Where the model name hides</h2>
+<ul class="tick">
+<li>Environment variables and config files nobody has opened since launch.</li>
+<li>Supabase Edge Functions and serverless functions in apps built with Lovable, Bolt or Replit — the model was picked by the builder, not by you.</li>
+<li>Eval graders and test assertions that name the old model.</li>
+<li>Fine-tuned models: they follow the base model's shutdown schedule.</li>
+<li>CI: OpenAI exposes <code>shutdown_date</code> when you retrieve a model — wire it into a build check so the next retirement warns you itself.</li>
+</ul>
+<script>
+const M=[{"id": "gpt-4o", "name": "GPT-4o", "date": "2027-01-14", "repl": "gpt-6-luna", "pin": 2.5, "pout": 10.0, "snaps": "gpt-4o-2024-08-06, gpt-4o-2024-11-20", "page": "gpt-4o-shutdown.html"}, {"id": "gpt-4o-mini", "name": "GPT-4o mini", "date": "2027-01-14", "repl": "gpt-6-luna", "pin": 0.15, "pout": 0.6, "snaps": "gpt-4o-mini-2024-07-18", "page": "gpt-4o-mini-shutdown.html"}, {"id": "gpt-4.1", "name": "GPT-4.1", "date": "2027-01-14", "repl": "gpt-6-luna", "pin": 2.0, "pout": 8.0, "snaps": "gpt-4.1-2025-04-14", "page": "gpt-4-1-shutdown.html"}, {"id": "gpt-4.1-mini", "name": "GPT-4.1 mini", "date": "2027-01-14", "repl": "gpt-6-luna", "pin": 0.4, "pout": 1.6, "snaps": "gpt-4.1-mini-2025-04-14", "page": "gpt-4-1-mini-shutdown.html"}, {"id": "tts-1", "name": "tts-1 / tts-1-hd / gpt-4o-mini-tts", "date": "2027-01-06", "repl": "gpt-realtime-2.1-mini", "pin": null, "pout": null, "snaps": "gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15", "page": "openai-tts-shutdown.html"}, {"id": "gpt-4o-realtime", "name": "Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio\u2026)", "date": "2027-01-20", "repl": "gpt-realtime-2.1 / gpt-audio-1.5", "pin": null, "pout": null, "snaps": "gpt-realtime-2025-08-28, gpt-audio-2025-08-28, gpt-realtime-mini, gpt-audio-mini, gpt-4o-audio, gpt-4o-mini-realtime, gpt-4o-mini-audio", "page": "openai-realtime-audio-shutdown.html"}, {"id": "whisper-1", "name": "whisper-1 / gpt-4o-transcribe", "date": "2027-02-26", "repl": "gpt-live-transcribe or gpt-transcribe", "pin": null, "pout": null, "snaps": "gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize; /v1/audio/translations endpoint also ends", "page": "whisper-shutdown.html"}], LUNA={"pin": 0.1, "pout": 0.5};
+const $=id=>document.getElementById(id);
+function daysLeft(d){const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)}
+document.querySelectorAll('.days').forEach(el=>{const d=daysLeft(el.dataset.date);
+ el.textContent=d>0?d+' days':(d===0?'TODAY':'SHUT DOWN'); if(d<=21)el.classList.add('soon')});
+function findModel(q){q=(q||'').trim().toLowerCase();if(!q)return null;
+ let m=M.find(x=>x.id===q); if(m)return m;
+ m=M.find(x=>x.snaps.toLowerCase().includes(q)); if(m)return m;
+ m=M.filter(x=>q.startsWith(x.id)).sort((a,b)=>b.id.length-a.id.length)[0]; if(m)return m;
+ return M.find(x=>x.id.includes(q))||null}
+function fmt(n){return '$'+n.toLocaleString('en-US',{maximumFractionDigits:n<10?2:0})}
+function run(){
+ const m=findModel($('model').value); const r=$('result');
+ const tin=+$('tin').value, tout=+$('tout').value;
+ $('tinV').textContent=tin+'M'; $('toutV').textContent=tout+'M';
+ if(!m){r.innerHTML='<p class="warn">No match in the announced shutdown list. Check the exact model ID from your API request — a <code>model_not_found</code> error alone does not confirm retirement.</p>';return}
+ const d=daysLeft(m.date);
+ let html='<div class="big"><code>'+m.id+'</code> stops accepting requests on '+m.date+
+   ' — <span class="'+(d<=21?'warn':'')+'">'+(d>0?d+' days left':'already shut down')+'</span>.</div>';
+ html+='<div class="kv"><div><span>SHUTDOWN DATE</span><b>'+m.date+'</b></div>'+
+  '<div><span>OPENAI REPLACEMENT</span><b style="color:var(--grn)">'+m.repl+'</b></div>';
+ if(m.pin!==null){
+  const old=tin*m.pin+tout*m.pout, neu=tin*LUNA.pin+tout*LUNA.pout, pct=old>0?Math.round((1-neu/old)*100):0;
+  html+='<div><span>YOUR MONTH NOW</span><b>'+fmt(old)+'</b></div>'+
+   '<div><span>SAME TOKENS ON gpt-6-luna</span><b class="save">'+fmt(neu)+'</b></div>'+
+   '<div><span>LIST-PRICE CHANGE</span><b class="save">−'+pct+'%</b></div></div>';
+  html+='<p>'+m.id+' lists at $'+m.pin.toFixed(2)+' in / $'+m.pout.toFixed(2)+' out per 1M tokens; gpt-6-luna at $0.10 / $0.50 (standard tier, prompts up to 272K input tokens; above that Luna bills $0.20 / $0.75). Cheaper on list price is not the same as cheaper per successful task — compare quality, latency and retries on your real inputs before switching.</p>';
+ } else {
+  html+='</div><p>Audio models are not priced per text token, so there is no like-for-like token math here. Budget for an endpoint change, not just a model-name swap — see the migration notes below.</p>';
+ }
+ html+='<h3>Migration checklist</h3><ol class="steps">'+
+ '<li>Find every place the model ID lives: code, env vars, Supabase Edge Functions, eval graders, fine-tunes (fine-tunes die with their base model).</li>'+
+ '<li>Make the model one setting (e.g. <code>OPENAI_MODEL</code>) so the next retirement is a config change.</li>'+
+ '<li>Run representative real requests against <code>'+m.repl.split(' / ')[0]+'</code>; compare quality, latency and cost per successful task, including retries.</li>'+
+ '<li>Check parameter and tool support on the replacement — do not assume a name swap is enough.</li>'+
+ '<li>Switch before '+m.date+', then watch error rates; after shutdown the old ID returns errors, it is not auto-upgraded.</li></ol>';
+ r.innerHTML=html;
+ const u=new URL(location);u.searchParams.set('model',m.id);u.searchParams.set('in',tin);u.searchParams.set('out',tout);
+ history.replaceState(null,'',u); $('share').dataset.url=u.toString();
+ if(window.gtag)gtag('event','check_model',{model:m.id});
+}
+$('model').addEventListener('input',run);$('tin').addEventListener('input',run);$('tout').addEventListener('input',run);
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{$('model').value=b.dataset.pick;run()});
+$('share').onclick=async()=>{const u=$('share').dataset.url||location.href;
+ try{await navigator.clipboard.writeText(u);$('share').textContent='Link copied'}catch(e){prompt('Copy your result link:',u)}};
+const q=new URLSearchParams(location.search);
+if(q.get('model'))$('model').value=q.get('model');
+if(q.get('in'))$('tin').value=q.get('in'); if(q.get('out'))$('tout').value=q.get('out');
+run();
+</script>
+<footer>Dates and replacements from OpenAI's official
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">deprecations page</a>, checked 2026-12-30.
+Prices are OpenAI standard-tier list prices per 1M tokens. Dates can change — re-check before you plan around them.
+Independent tool, not affiliated with OpenAI. Fine-tuned models follow their base model's shutdown date.</footer>
+</div></body></html>
