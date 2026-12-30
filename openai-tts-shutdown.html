@@ -1,13 +1,12 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>tts-1 / tts-1-hd / gpt-4o-mini-tts shutdown: 2027-01-06 — replacement and cost</title><meta name="description" content="tts-1 / tts-1-hd / gpt-4o-mini-tts stops accepting API requests on 2027-01-06. OpenAI's recommended replacement is gpt-realtime-2.1-mini. Deadline, snapshots affected and migration checklist.">
-<link rel="canonical" href="https://openai-model-shutdown-checker.vercel.app/openai-tts-shutdown.html">
+<link rel="canonical" href="https://openai-model-shutdown-checker.pages.dev/openai-tts-shutdown">
 <meta property="og:title" content="tts-1 / tts-1-hd / gpt-4o-mini-tts shutdown: 2027-01-06 — replacement and cost"><meta property="og:description" content="tts-1 / tts-1-hd / gpt-4o-mini-tts stops accepting API requests on 2027-01-06. OpenAI's recommended replacement is gpt-realtime-2.1-mini. Deadline, snapshots affected and migration checklist.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://openai-model-shutdown-checker.vercel.app/openai-tts-shutdown.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://openai-model-shutdown-checker.pages.dev/openai-tts-shutdown">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=__GA_ID__"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','__GA_ID__');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenAI Model Shutdown Checker","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head><body><div class="wrap">
@@ -15,7 +14,7 @@
 
 <h1>tts-1 / tts-1-hd / gpt-4o-mini-tts shuts down 2027-01-06.</h1>
 <p class="lede">OpenAI's recommended replacement: <code>gpt-realtime-2.1-mini</code>. Also affected: gpt-4o-mini-tts-2025-03-20, gpt-4o-mini-tts-2025-12-15.</p>
-<nav class="nav"><a href="gpt-4o-shutdown.html">gpt-4o</a><a href="gpt-4o-mini-shutdown.html">gpt-4o-mini</a><a href="gpt-4-1-shutdown.html">gpt-4.1</a><a href="gpt-4-1-mini-shutdown.html">gpt-4.1-mini</a><a href="openai-tts-shutdown.html">tts-1</a><a href="openai-realtime-audio-shutdown.html">gpt-4o-realtime</a><a href="whisper-shutdown.html">whisper-1</a><a href="index.html">checker</a></nav>
+<nav class="nav"><a href="gpt-4o-shutdown">gpt-4o</a><a href="gpt-4o-mini-shutdown">gpt-4o-mini</a><a href="gpt-4-1-shutdown">gpt-4.1</a><a href="gpt-4-1-mini-shutdown">gpt-4.1-mini</a><a href="openai-tts-shutdown">tts-1</a><a href="openai-realtime-audio-shutdown">gpt-4o-realtime</a><a href="whisper-shutdown">whisper-1</a><a href="index.html">checker</a></nav>
 <div class="board"><table><tr><th>COUNTDOWN</th><th>MODEL</th><th>REPLACEMENT</th></tr>
 <tr><td class="days" data-date="2027-01-06">…</td><td class="mid">tts-1 / tts-1-hd / gpt-4o-mini-tts<br><span style="color:var(--mut);font-size:12px">2027-01-06</span></td><td class="repl">gpt-realtime-2.1-mini</td></tr></table></div>
 <p>This is the earliest deadline and the nastiest migration: OpenAI warns the listed replacement, <code>gpt-realtime-2.1-mini</code>, <b>cannot run on <code>/v1/audio/speech</code></b>. You must move to the Realtime API, with different voice, audio-format and data-retention requirements — and generated speech may not match your text word for word. If you need an exact reading, compare the full recording against the source text.</p>
