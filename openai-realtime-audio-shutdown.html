@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio…) shutdown: 2027-01-20 — replacement and cost</title><meta name="description" content="Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio…) stops accepting API requests on 2027-01-20. OpenAI's recommended replacement is gpt-realtime-2.1 / gpt-audio-1.5. Deadline, snapshots affected and migration checklist.">
+<link rel="canonical" href="https://openai-model-shutdown-checker.vercel.app/openai-realtime-audio-shutdown.html">
+<meta property="og:title" content="Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio…) shutdown: 2027-01-20 — replacement and cost"><meta property="og:description" content="Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio…) stops accepting API requests on 2027-01-20. OpenAI's recommended replacement is gpt-realtime-2.1 / gpt-audio-1.5. Deadline, snapshots affected and migration checklist.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://openai-model-shutdown-checker.vercel.app/openai-realtime-audio-shutdown.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=__GA_ID__"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','__GA_ID__');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenAI Model Shutdown Checker","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body><div class="wrap">
+<header class="top"><span><span class="dot"></span><b>MODEL DEPARTURES</b> · OpenAI API</span><span>checked 2026-12-30</span></header>
+
+<h1>Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio…) shuts down 2027-01-20.</h1>
+<p class="lede">OpenAI's recommended replacement: <code>gpt-realtime-2.1 / gpt-audio-1.5</code>. Also affected: gpt-realtime-2025-08-28, gpt-audio-2025-08-28, gpt-realtime-mini, gpt-audio-mini, gpt-4o-audio, gpt-4o-mini-realtime, gpt-4o-mini-audio.</p>
+<nav class="nav"><a href="gpt-4o-shutdown.html">gpt-4o</a><a href="gpt-4o-mini-shutdown.html">gpt-4o-mini</a><a href="gpt-4-1-shutdown.html">gpt-4.1</a><a href="gpt-4-1-mini-shutdown.html">gpt-4.1-mini</a><a href="openai-tts-shutdown.html">tts-1</a><a href="openai-realtime-audio-shutdown.html">gpt-4o-realtime</a><a href="whisper-shutdown.html">whisper-1</a><a href="index.html">checker</a></nav>
+<div class="board"><table><tr><th>COUNTDOWN</th><th>MODEL</th><th>REPLACEMENT</th></tr>
+<tr><td class="days" data-date="2027-01-20">…</td><td class="mid">Realtime & audio (gpt-4o-realtime, gpt-realtime, gpt-audio…)<br><span style="color:var(--mut);font-size:12px">2027-01-20</span></td><td class="repl">gpt-realtime-2.1 / gpt-audio-1.5</td></tr></table></div>
+<p>January 20 retires the whole older realtime and audio generation: <code>gpt-realtime</code>, <code>gpt-realtime-mini</code>, <code>gpt-audio</code>, <code>gpt-audio-mini</code> and the gpt-4o audio/realtime variants. Realtime models move to <code>gpt-realtime-2.1</code> (mini to <code>gpt-realtime-2.1-mini</code>); audio models move to <code>gpt-audio-1.5</code>. Voice agents need session-level retesting, not a string replace.</p>
+
+<h2>Migration checklist</h2>
+<ol class="steps">
+<li>Search code, env vars, Edge Functions and eval configs for <code>gpt-4o-realtime</code> and its snapshots.</li>
+<li>Put the model behind one setting so this is the last time you hunt for it.</li>
+<li>Replay representative production requests against <code>gpt-realtime-2.1</code>; compare quality, latency, cost per successful task.</li>
+<li>Verify parameter, tool and endpoint support on the replacement.</li>
+<li>Switch well before 2027-01-20 and monitor error rates — after shutdown there is no auto-upgrade.</li>
+</ol>
+<p><a href="index.html?model=gpt-4o-realtime">Check your own deadline and bill →</a></p>
+<script>document.querySelectorAll('.days').forEach(el=>{const t=new Date();t.setHours(0,0,0,0);const d=Math.round((new Date(el.dataset.date+'T00:00:00')-t)/864e5);el.textContent=d>0?d+' days':(d===0?'TODAY':'SHUT DOWN');if(d<=21)el.classList.add('soon')})</script>
+<footer>Dates and replacements from OpenAI's official
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">deprecations page</a>, checked 2026-12-30.
+Prices are OpenAI standard-tier list prices per 1M tokens. Dates can change — re-check before you plan around them.
+Independent tool, not affiliated with OpenAI. Fine-tuned models follow their base model's shutdown date.</footer>
+</div></body></html>
