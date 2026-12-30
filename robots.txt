@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://openai-model-shutdown-checker.vercel.app/sitemap.xml
