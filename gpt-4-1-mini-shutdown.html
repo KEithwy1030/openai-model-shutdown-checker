@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-4.1 mini shutdown: 2027-01-14 — replacement and cost</title><meta name="description" content="GPT-4.1 mini stops accepting API requests on 2027-01-14. OpenAI's recommended replacement is gpt-6-luna. Deadline, snapshots affected and migration checklist.">
+<link rel="canonical" href="https://openai-model-shutdown-checker.vercel.app/gpt-4-1-mini-shutdown.html">
+<meta property="og:title" content="GPT-4.1 mini shutdown: 2027-01-14 — replacement and cost"><meta property="og:description" content="GPT-4.1 mini stops accepting API requests on 2027-01-14. OpenAI's recommended replacement is gpt-6-luna. Deadline, snapshots affected and migration checklist.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://openai-model-shutdown-checker.vercel.app/gpt-4-1-mini-shutdown.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=__GA_ID__"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','__GA_ID__');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenAI Model Shutdown Checker","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body><div class="wrap">
+<header class="top"><span><span class="dot"></span><b>MODEL DEPARTURES</b> · OpenAI API</span><span>checked 2026-12-30</span></header>
+
+<h1>GPT-4.1 mini shuts down 2027-01-14.</h1>
+<p class="lede">OpenAI's recommended replacement: <code>gpt-6-luna</code>. Also affected: gpt-4.1-mini-2025-04-14.</p>
+<nav class="nav"><a href="gpt-4o-shutdown.html">gpt-4o</a><a href="gpt-4o-mini-shutdown.html">gpt-4o-mini</a><a href="gpt-4-1-shutdown.html">gpt-4.1</a><a href="gpt-4-1-mini-shutdown.html">gpt-4.1-mini</a><a href="openai-tts-shutdown.html">tts-1</a><a href="openai-realtime-audio-shutdown.html">gpt-4o-realtime</a><a href="whisper-shutdown.html">whisper-1</a><a href="index.html">checker</a></nav>
+<div class="board"><table><tr><th>COUNTDOWN</th><th>MODEL</th><th>REPLACEMENT</th></tr>
+<tr><td class="days" data-date="2027-01-14">…</td><td class="mid">GPT-4.1 mini<br><span style="color:var(--mut);font-size:12px">2027-01-14</span></td><td class="repl">gpt-6-luna</td></tr></table></div>
+<p>At $0.40 / $1.60, GPT-4.1 mini costs four times Luna's input rate. Routing and classification workloads — the classic mini use case — are exactly what Luna is positioned for; test your label agreement rate before and after.</p>
+<h2>The money</h2>
+<div class="kv"><div><span>GPT-4.1-MINI LIST</span><b>$0.40 / $1.60</b></div>
+<div><span>GPT-6-LUNA LIST</span><b class="save">$0.10 / $0.50</b></div>
+<div><span>10M IN + 2M OUT, NOW</span><b>$7/mo</b></div>
+<div><span>SAME ON LUNA</span><b class="save">$2/mo (−72%)</b></div></div>
+<p>Per 1M tokens, standard tier. Luna prompts over 272K input tokens bill $0.20 / $0.75. Run your own volumes in the <a href="index.html?model=gpt-4.1-mini">checker</a>.</p>
+<h2>Migration checklist</h2>
+<ol class="steps">
+<li>Search code, env vars, Edge Functions and eval configs for <code>gpt-4.1-mini</code> and its snapshots.</li>
+<li>Put the model behind one setting so this is the last time you hunt for it.</li>
+<li>Replay representative production requests against <code>gpt-6-luna</code>; compare quality, latency, cost per successful task.</li>
+<li>Verify parameter, tool and endpoint support on the replacement.</li>
+<li>Switch well before 2027-01-14 and monitor error rates — after shutdown there is no auto-upgrade.</li>
+</ol>
+<p><a href="index.html?model=gpt-4.1-mini">Check your own deadline and bill →</a></p>
+<script>document.querySelectorAll('.days').forEach(el=>{const t=new Date();t.setHours(0,0,0,0);const d=Math.round((new Date(el.dataset.date+'T00:00:00')-t)/864e5);el.textContent=d>0?d+' days':(d===0?'TODAY':'SHUT DOWN');if(d<=21)el.classList.add('soon')})</script>
+<footer>Dates and replacements from OpenAI's official
+<a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">deprecations page</a>, checked 2026-12-30.
+Prices are OpenAI standard-tier list prices per 1M tokens. Dates can change — re-check before you plan around them.
+Independent tool, not affiliated with OpenAI. Fine-tuned models follow their base model's shutdown date.</footer>
+</div></body></html>
