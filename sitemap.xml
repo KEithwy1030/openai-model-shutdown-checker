@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://openai-model-shutdown-checker.vercel.app/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://openai-model-shutdown-checker.vercel.app/gpt-4o-shutdown.html</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://openai-model-shutdown-checker.vercel.app/gpt-4o-mini-shutdown.html</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://openai-model-shutdown-checker.vercel.app/gpt-4-1-shutdown.html</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://openai-model-shutdown-checker.vercel.app/gpt-4-1-mini-shutdown.html</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://openai-model-shutdown-checker.vercel.app/openai-tts-shutdown.html</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://openai-model-shutdown-checker.vercel.app/openai-realtime-audio-shutdown.html</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://openai-model-shutdown-checker.vercel.app/whisper-shutdown.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/gpt-4o-shutdown</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/gpt-4o-mini-shutdown</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/gpt-4-1-shutdown</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/gpt-4-1-mini-shutdown</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/openai-tts-shutdown</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/openai-realtime-audio-shutdown</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://openai-model-shutdown-checker.pages.dev/whisper-shutdown</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
