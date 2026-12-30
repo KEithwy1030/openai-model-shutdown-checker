@@ -3,7 +3,7 @@
 from developers.openai.com/api/docs/deprecations and official pricing/model pages."""
 import json, os
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://openai-model-shutdown-checker.vercel.app"  # placeholder, updated post-deploy
+SITE = "https://openai-model-shutdown-checker.pages.dev"
 GA = "__GA_ID__"
 
 # model: id, display, shutdown, replacement, in_price, out_price (USD/1M, standard), snapshots, note
@@ -69,13 +69,12 @@ def head(title, desc, path):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{SITE}/{path}">
+<link rel="canonical" href="{SITE}/{path[:-5] if path.endswith('.html') else path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{path}">
+<meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{path[:-5] if path.endswith('.html') else path}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"OpenAI Model Shutdown Checker","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{{"@type":"Offer","price":"0","priceCurrency":"USD"}}}}</script>
 </head><body><div class="wrap">
@@ -89,13 +88,13 @@ Independent tool, not affiliated with OpenAI. Fine-tuned models follow their bas
 </div></body></html>"""
 
 NAV = '<nav class="nav">' + "".join(
-    f'<a href="{m["page"]}">{m["id"]}</a>' for m in MODELS) + '<a href="index.html">checker</a></nav>'
+    f'<a href="{m["page"][:-5]}">{m["id"]}</a>' for m in MODELS) + '<a href="index.html">checker</a></nav>'
 
 def board_rows():
     rows = ""
     for m in MODELS:
         rows += (f'<tr><td class="days" data-date="{m["date"]}">…</td>'
-                 f'<td><a class="mid" href="{m["page"]}">{m["name"]}</a><br><span style="color:var(--mut);font-size:12px">{m["date"]}</span></td>'
+                 f'<td><a class="mid" href="{m["page"][:-5]}">{m["name"]}</a><br><span style="color:var(--mut);font-size:12px">{m["date"]}</span></td>'
                  f'<td class="repl">{m["repl"]}</td></tr>')
     return rows
 
@@ -238,7 +237,7 @@ def main():
         open(os.path.join(ROOT, m["page"]), "w").write(model_page(m))
     urls = [""] + [m["page"] for m in MODELS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>2026-12-30</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    sm += "".join(f"<url><loc>{SITE}/{u[:-5] if u.endswith('.html') else u}</loc><lastmod>2026-12-30</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(ROOT, "llms.txt"), "w").write(
